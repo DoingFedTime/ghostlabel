@@ -106,23 +106,29 @@ Packages are written to `src-tauri/target/release/bundle/`.
 
 ## Verifying release binaries
 
-Each release asset has a matching `.minisig` file made with [minisign](https://jedisct1.github.io/minisign/). The public key is `signing/ghostlabel.pub` in this repo (key ID `2922EEA6A1D06B0B`).
+Each release asset has a matching `.minisig` file made with [minisign](https://jedisct1.github.io/minisign/).
 
-**Public key:**
+| Releases | Public key file | Key ID |
+|---|---|---|
+| v0.1.1 and later | `signing/ghostlabel.pub` | `A40B91AB411785AA` |
+| v0.1.0 | `signing/ghostlabel-2026-04.pub` (retired) | `2922EEA6A1D06B0B` |
+
+**Current public key:**
 ```
-RWQLa9Chpu4iKdunJ/qhaiOisIb+tVYsHDb6xKkjdeHXJePY9oMYGeY0
+RWSqhRdBq5ELpFRkTNBBvr9TZbNy57LF0DN2Zl6+bnHqiaQu/rK1hDdI
 ```
 
 **Verify a downloaded file** (keep its `.minisig` next to it):
 ```bash
 # With the public key file
-minisign -Vm GhostLabel_0.1.0_amd64.deb -p signing/ghostlabel.pub
+minisign -Vm GhostLabel_0.1.1_amd64.deb -p signing/ghostlabel.pub
 
 # Or inline
-minisign -Vm GhostLabel_0.1.0_amd64.deb -P RWQLa9Chpu4iKdunJ/qhaiOisIb+tVYsHDb6xKkjdeHXJePY9oMYGeY0
+minisign -Vm GhostLabel_0.1.1_amd64.deb -P RWSqhRdBq5ELpFRkTNBBvr9TZbNy57LF0DN2Zl6+bnHqiaQu/rK1hDdI
 ```
 
-The private key is not in this repository, so only the author can produce valid signatures.
+The private keys are not in this repository, so only the author can produce valid
+signatures. The v0.1.0 key is retired: it verifies v0.1.0 and signs nothing new.
 
 ---
 
