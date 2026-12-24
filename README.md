@@ -41,7 +41,7 @@ Raw ESC/POS at 203 DPI produced readable but poor-quality prints. There were thr
 | `1B 64 04` | ESC d 4 | Feed 4 lines |
 | `1D 56 41 03` | GS V A 3 | Partial cut with feed |
 
-One command that doesn't work: `ESC *` (column raster, mode 33). The printer ignores the data bytes and jams waiting for more input. If you accidentally send it, you need to power-cycle the printer or flush with 200+ null bytes followed by `ESC @`.
+One command that doesn't work: `ESC *` (column raster, mode 33). The printer ignores the data bytes and jams waiting for more input. If you accidentally send it, you need to power-cycle the printer or flush with 200+ null bytes followed by `ESC @` (the 64-byte flush before each job is not enough to clear that jam).
 
 ### 5. Bluetooth connection (raw RFCOMM)
 
@@ -51,7 +51,7 @@ The Rust implementation connects over a raw `libc::socket(31, SOCK_STREAM, 3)` w
 
 ## Install
 
-Download the latest release from the [Releases](../../releases) page.
+Download the latest release from the [Releases](https://github.com/DoingFedTime/ghostlabel/releases) page on GitHub.
 
 | Package | Format | Distro |
 |---|---|---|
@@ -59,17 +59,17 @@ Download the latest release from the [Releases](../../releases) page.
 | `GhostLabel_x.x.x_amd64.AppImage` | Portable executable | Any Linux distro |
 | `GhostLabel-x.x.x-1.x86_64.rpm` | RPM package | Fedora, RHEL, openSUSE |
 
-You'll also need `poppler-utils` on your machine -- GhostLabel shells out to `pdftoppm` to render PDFs:
+You'll also need `poppler-utils` (GhostLabel shells out to `pdftoppm` to render PDFs) and BlueZ's `bluetoothctl` (the SCAN and REFRESH buttons use it to list printers):
 
 ```bash
 # Ubuntu / Debian / Mint
-sudo apt install poppler-utils
+sudo apt install poppler-utils bluez
 
 # Fedora
-sudo dnf install poppler-utils
+sudo dnf install poppler-utils bluez
 
 # Arch
-sudo pacman -S poppler
+sudo pacman -S poppler bluez-utils
 ```
 
 **Debian / Ubuntu:**
@@ -89,7 +89,11 @@ Pair your printer in System Settings -> Bluetooth before first launch.
 
 ## Build from source
 
-Requires Rust 1.88+, Node.js 18+, and `poppler-utils`.
+Requires Rust 1.88+, Node.js 18+, `poppler-utils`, and the Tauri system libraries. On Ubuntu or Debian:
+
+```bash
+sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf libbluetooth-dev
+```
 
 ```bash
 npm install
@@ -128,7 +132,7 @@ The private key is not in this repository, so only the author can produce valid 
 2. Drag-and-drop one or more PDF files onto the drop zone (or click to browse)
 3. Click **Print All**
 
-First-run: click the gear icon to set your printer's MAC address. Config is saved to `~/.config/ghostlabel/config.json`.
+First run: enter your printer's MAC address in the PRINTER panel, or click **SCAN** to find it. Config is saved to `~/.config/ghostlabel/config.json`.
 
 ### Settings
 
